@@ -6,7 +6,7 @@ setopt err_exit  # stop at the first command that fails
 cd "${0:A:h:h}"
 
 for links_file in */links(N); do              # (N): empty list instead of an error if there are none
-  while read -r src dst _; do                 # third, ignored _ variable soaks up any comments on the lines
+  while read src dst _; do                    # no -r: "\ " keeps a space inside a path; _ soaks up trailing comments
     [[ -z $src || $src == \#* ]] && continue  # skip empty lines and comments
 
     file="$PWD/${links_file:h}/$src"          # the real file in the repo
