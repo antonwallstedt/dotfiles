@@ -9,9 +9,11 @@ cask "1password"       # passwords, SSH agent, commit signing
 cask "1password-cli"   # `op`: secrets in the shell via op:// references
 cask "ghostty"         # terminal: open source, text config, splits
 cask "zed"             # editor, vim mode on (learning vim, Neovim later)
-cask "linearmouse"     # mouse wheel scrolls normally, trackpad stays natural (macOS ties them together)
-cask "dropbox"         # the one cloud store for files
 cask "claude"          # Claude desktop app
+cask "claude-code"     # `claude` in the terminal; separate from the desktop app
+cask "obsidian"        # notes: plain Markdown files in a vault
+cask "dropbox"         # the one cloud store for files
+cask "linearmouse"     # mouse wheel scrolls normally, trackpad stays natural (macOS ties them together)
 
 # --- CLI --------------------------------------------------------------------
 brew "mise"            # runtime versions (Node, Java, ...) per project
