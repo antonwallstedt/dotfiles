@@ -6,8 +6,8 @@
   },
   "theme": {
     "mode": "system",
-    "light": "Ayu Light",
-    "dark": "Ayu Dark"
+    "light": "One Light",
+    "dark": "One Dark"
   },
   "vim_mode": true,
   "telemetry": {
