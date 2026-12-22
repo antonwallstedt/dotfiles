@@ -1,0 +1,2 @@
+# Keys trusted to verify commit signatures (git log --show-signature). One line per key: email key.
+antonwallstedt@outlook.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILv9udDLIn3Wy1J500GHxFBxqn4JN/AEr9PN5N3BB1Cv personal Mac

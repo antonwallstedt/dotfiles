@@ -20,6 +20,8 @@
 	lg = log --oneline --graph --decorate -20
 [gpg]
 	format = ssh             # sign commits with an SSH key, not GPG
+[gpg "ssh"]
+	allowedSignersFile = ~/.config/git/allowed_signers   # trusted keys, for verifying signatures
 
 [include]
 	path = ~/.config/git/config.local
