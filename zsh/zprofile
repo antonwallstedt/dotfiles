@@ -1,0 +1,2 @@
+typeset -U path PATH  			  # keep PATH unique, whether it's set as the array (path) or the string (PATH)
+eval "$(/opt/homebrew/bin/brew shellenv)" # run brew's full setup: `brew shellenv` prints out exports, which we `eval` as shell code.

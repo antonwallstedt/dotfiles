@@ -1,0 +1,37 @@
+#!/usr/bin/env zsh
+emulate -L zsh   # default zsh options, whatever the environment
+setopt err_exit  # stop at the first command that fails
+
+# Move to the repo root: the script lives in script/, so two levels up from its absolute path.
+cd "${0:A:h:h}"
+
+for links_file in */links(N); do              # (N): empty list instead of an error if there are none
+  while read -r src dst _; do                 # third, ignored _ variable soaks up any comments on the lines
+    [[ -z $src || $src == \#* ]] && continue  # skip empty lines and comments
+
+    file="$PWD/${links_file:h}/$src"          # the real file in the repo
+    link="${dst/#\~/$HOME}"                   # where the symlink goes; leading ~ replaced with $HOME
+
+    # Typo in a links file: say so instead of creating a broken link.
+    [[ -e $file ]] || { echo "missing $file"; continue; }
+
+    # Already the right link: nothing to do.
+    if [[ -L $link && $(readlink $link) == $file ]]; then
+      echo "ok      $link"
+      continue
+    fi
+
+    # Make sure the folder the link goes into exists.
+    mkdir -p "${link:h}"
+
+    # Something else is in the way (a file, a folder, or a link pointing elsewhere or nowhere):
+    # move it aside instead of deleting it. -L catches broken links, which -e alone would miss.
+    if [[ -L $link || -e $link ]]; then
+      mv "$link" "$link.bak.$(date +%s)"
+      echo "backup  $link"
+    fi
+
+    ln -s "$file" "$link"
+    echo "linked  $link"
+  done < $links_file
+done
