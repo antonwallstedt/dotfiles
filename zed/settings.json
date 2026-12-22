@@ -1,0 +1,7 @@
+{
+  "vim_mode": true,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  }
+}

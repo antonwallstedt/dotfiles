@@ -1,0 +1,3 @@
+# Shared SSH config. Linked to ~/.ssh/config.
+# Machine-specific settings (like which agent holds the keys) load first and win.
+Include ~/.ssh/config.local

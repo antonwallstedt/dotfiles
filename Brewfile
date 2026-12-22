@@ -1,0 +1,20 @@
+# Shared by every machine. Install by hand, one at a time; keep this file exact,
+# so the next machine can run `brew bundle` after a review.
+# Every line says why. No reason, no line. This machine only: Brewfile.local
+#
+# Drift:  brew bundle check   (missing?)   brew bundle cleanup   (installed but not listed?)
+
+# --- Apps -------------------------------------------------------------------
+cask "1password"       # passwords, SSH agent, commit signing
+cask "1password-cli"   # `op`: secrets in the shell via op:// references
+cask "ghostty"         # terminal: open source, text config, splits
+cask "zed"             # editor, vim mode on (learning vim, Neovim later)
+cask "dropbox"         # the one cloud store for files
+cask "claude"          # Claude desktop app
+
+# --- CLI --------------------------------------------------------------------
+brew "mise"            # runtime versions (Node, Java, ...) per project
+brew "gh"              # GitHub from the terminal
+brew "ripgrep"         # fast search (rg)
+brew "fzf"             # fuzzy history (Ctrl-R) and file picker (Ctrl-T)
+brew "jq"              # JSON on the command line

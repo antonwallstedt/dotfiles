@@ -1,0 +1,4 @@
+# Personal Mac only. Copy to ~/.ssh/config.local. Not in git.
+# Keys live in 1Password; this points SSH at its agent.
+Host *
+  IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"

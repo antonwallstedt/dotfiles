@@ -1,0 +1,11 @@
+# Copy to ~/.config/git/config.local and fill in. Not in git.
+[user]
+	name = Anton Wallstedt
+	email = you@example.com
+	# public SSH key from 1Password (ssh-ed25519 AAAA...)
+	signingkey = ssh-ed25519 AAAA...
+[commit]
+	gpgsign = true
+# Personal Mac: 1Password does the signing. Leave out on machines without it.
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign

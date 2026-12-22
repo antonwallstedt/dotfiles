@@ -1,0 +1,6 @@
+# Global ignore for every repo. Linked to ~/.config/git/ignore.
+.DS_Store
+.env
+.env.local
+*.local
+node_modules/

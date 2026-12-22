@@ -1,0 +1,25 @@
+# Shared git settings. Linked to ~/.config/git/config.
+# Name, email and signing key are per machine: ~/.config/git/config.local (see config.local.example).
+
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true            # put my commits on top of what came in, no merge commits
+[push]
+	autoSetupRemote = true   # first push of a new branch just works
+[fetch]
+	prune = true             # forget branches deleted on the remote
+[rebase]
+	autostash = true         # rebase with uncommitted changes
+[diff]
+	algorithm = histogram    # more readable diffs
+[merge]
+	conflictstyle = zdiff3   # conflicts also show the original text
+[alias]
+	st = status -sb
+	lg = log --oneline --graph --decorate -20
+[gpg]
+	format = ssh             # sign commits with an SSH key, not GPG
+
+[include]
+	path = ~/.config/git/config.local

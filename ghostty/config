@@ -1,0 +1,8 @@
+# Ghostty. Linked to ~/.config/ghostty/config.
+# Defaults are good; only what differs goes here. All options: ghostty +show-config --default --docs
+
+# Option+Space normally types a non-breaking space, which breaks shell code
+# (Swedish layout: Option is held for [ ] { } |). Send a normal space instead.
+keybind = alt+space=text:\x20
+
+# Not setting macos-option-as-alt: Option must keep typing [ ] { } |.
