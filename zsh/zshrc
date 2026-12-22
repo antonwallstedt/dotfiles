@@ -1,0 +1,28 @@
+# Interactive shell setup. Linked to ~/.zshrc.
+
+# Repo root, worked out from this file's real location:
+#   %x = the file being run (~/.zshrc), (%) expands that prompt code,
+#   :A follows the symlink into the repo, :h:h goes up from zsh/zshrc to the root.
+DOTFILES=${${(%):-%x}:A:h:h}
+
+# Load each topic's *.zsh files: path.zsh first, completion.zsh last (after compinit).
+for f in $DOTFILES/*/path.zsh(N); do source $f; done
+
+for f in $DOTFILES/*/*.zsh(N); do
+  [[ ${f:t} == path.zsh || ${f:t} == completion.zsh ]] && continue
+  source $f
+done
+
+autoload -Uz compinit && compinit   # Tab completion, incl. Homebrew's (added to fpath in zprofile)
+
+for f in $DOTFILES/*/completion.zsh(N); do source $f; done
+
+# Prompt: current folder, then the git branch if inside a repo.
+autoload -Uz vcs_info
+precmd() { vcs_info }                         # runs before each prompt
+zstyle ':vcs_info:git:*' formats ' %F{magenta}%b%f'
+setopt prompt_subst                           # allow ${...} inside PROMPT
+PROMPT='%F{blue}%~%f${vcs_info_msg_0_} %# '
+
+# This machine only, not in git.
+[[ -f $DOTFILES/zsh/zshrc.local ]] && source $DOTFILES/zsh/zshrc.local

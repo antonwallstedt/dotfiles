@@ -1,1 +1,2 @@
 zprofile ~/.zprofile # left: file in this topic folder, right: where zsh expects it
+zshrc ~/.zshrc
